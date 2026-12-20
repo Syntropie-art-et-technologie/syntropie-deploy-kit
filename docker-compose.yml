@@ -1,0 +1,25 @@
+# Exemple d'assemblage local : le service d'automatisation du kit et un
+# outil Syntropie fictif qu'il supervise. Le service monte le code de
+# l'outil fictif en lecture dans son périmètre de vérification d'intégrité.
+services:
+  deploy-kit:
+    build: .
+    image: syntropie-deploy-kit:local
+    environment:
+      DEPLOY_KIT_DATA: /data
+      DEPLOY_KIT_LOG_LEVEL: info
+    volumes:
+      - deploy-kit-data:/data
+      - ./examples/outil-fictif:/outils/outil-fictif:ro
+    depends_on:
+      - outil-syntropie
+  outil-syntropie:
+    # Outil Syntropie fictif : un processus Node minimal qui signale son
+    # activité, à titre d'exemple d'outil livré et maintenu par le kit.
+    image: node:24-alpine
+    command: node -e "console.log('outil syntropie fictif actif'); setInterval(() => {}, 60000)"
+    environment:
+      OUTIL_NOM: outil-fictif
+
+volumes:
+  deploy-kit-data:

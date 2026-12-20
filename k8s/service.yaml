@@ -1,0 +1,16 @@
+# Service réseau du kit : point d'entrée stable vers le pod du service
+# d'automatisation, pour les outils de supervision de la mission.
+apiVersion: v1
+kind: Service
+metadata:
+  name: syntropie-deploy-kit
+  labels:
+    app: syntropie-deploy-kit
+spec:
+  type: ClusterIP
+  selector:
+    app: syntropie-deploy-kit
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080

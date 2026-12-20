@@ -1,0 +1,14 @@
+{
+  "description": "Kit de déploiement et d'automatisation de production de Syntropie : file de tâches persistée, journaux JSONL, conteneurs et manifests Kubernetes.",
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "name": "syntropie-deploy-kit",
+  "private": true,
+  "scripts": {
+    "cli": "node service/cli.js",
+    "test": "node --test \"tests/**/*.test.js\""
+  },
+  "version": "0.1.0"
+}

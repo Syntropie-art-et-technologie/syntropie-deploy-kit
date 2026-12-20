@@ -1,0 +1,40 @@
+# Deployment du service d'automatisation Syntropie.
+# La file de tâches vit sur le volume persistant monté en /data :
+# un redémarrage du pod relit la file et reprend les tâches interrompues
+# à l'état cohérent enregistré (voir service/src/queue.js).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: syntropie-deploy-kit
+  labels:
+    app: syntropie-deploy-kit
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: syntropie-deploy-kit
+  template:
+    metadata:
+      labels:
+        app: syntropie-deploy-kit
+    spec:
+      containers:
+        - name: deploy-kit
+          image: ghcr.io/syntropie-art-et-technologie/syntropie-deploy-kit:latest
+          envFrom:
+            - configMapRef:
+                name: syntropie-deploy-kit-config
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: syntropie-deploy-kit-data

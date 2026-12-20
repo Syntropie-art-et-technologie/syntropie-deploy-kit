@@ -1,0 +1,13 @@
+# Configuration du service d'automatisation, injectée dans le pod par le
+# Deployment (envFrom). Les valeurs sensibles passent par des Secrets
+# Kubernetes créés dans le cluster de la mission ; ce ConfigMap porte
+# uniquement la configuration ordinaire.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: syntropie-deploy-kit-config
+  labels:
+    app: syntropie-deploy-kit
+data:
+  DEPLOY_KIT_DATA: /data
+  DEPLOY_KIT_LOG_LEVEL: info
