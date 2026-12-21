@@ -38,7 +38,6 @@ Les conventions de fiabilité des données traversent le service : chaque exécu
 Le projet articule trois couches, chacune attribuée à une compétence :
 
 - **Production et déploiement** — couche attribuée à **Rômulo Tone**, full-stack senior : Docker, Kubernetes, CI/CD GitFlow, automatisation en Go et Node.js, Release Officer. Cette couche porte les images Docker, les manifests Kubernetes, les modèles de pipeline CI et le service d'orchestration des tâches de déploiement et de maintenance.
-- **Pipelines et fiabilité des données** — couche attribuée à **Brendon Lucas Pereira da Silva**, data scientist senior : pipelines en production, MLflow, CI/CD, suivi. Cette couche porte les conventions de journalisation, de reprise et de contrôle d'intégrité que le service applique aux tâches : chaque exécution tracée, vérifiable, rejouable.
 - **Conception des offres et des outils** — couche attribuée à **Jackson Cardoso Leite** : conception du système Syntropie, outils document-workflow et Dossier Express, offres DEV-09/DEV-10. Cette couche porte le périmètre des outils livrés et la logique de maintenance comme service récurrent.
 
 Les rôles décrivent l'architecture prévue du projet ; l'intervention de chaque personne se fait dans le cadre de services contractés — le texte ne promet le travail de personne.
